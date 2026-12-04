@@ -36,7 +36,8 @@ export const TEMPLATES_HTML = `
 </template>
 `;
 
-// base64url(JSON) — mirrors the server-side PickupPointEncoder so specs build valid tokens (incl. UTF-8).
+// base64url(JSON) + "." + signature — mirrors the server-side PickupPointEncoder so specs build tokens shaped
+// like the real ones (incl. UTF-8). Only the server checks the signature, so a fixed one is enough here.
 export function tokenFor(point) {
     const bytes = new TextEncoder().encode(JSON.stringify(point));
     let binary = '';
@@ -44,7 +45,7 @@ export function tokenFor(point) {
         binary += String.fromCharCode(b);
     });
 
-    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '.c2lnbmF0dXJl';
 }
 
 // A "fetched point" as the endpoint returns it: flat display fields + the opaque `value` token (base64url of

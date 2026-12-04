@@ -24,7 +24,7 @@ final class PickupPointTypeTest extends TypeTestCase
 
     protected function setUp(): void
     {
-        $this->encoder = new PickupPointEncoder();
+        $this->encoder = new PickupPointEncoder('secret');
 
         $this->point = new PickupPoint();
         $this->point->provider = 'faker';

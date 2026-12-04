@@ -16,7 +16,7 @@ final class PickupPointTransformerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->encoder = new PickupPointEncoder();
+        $this->encoder = new PickupPointEncoder('secret');
     }
 
     public function testItTransformsNullToNull(): void
