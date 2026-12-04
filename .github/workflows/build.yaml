@@ -19,6 +19,14 @@ jobs:
                 php-version: ["8.2", "8.3", "8.4"]
                 dependencies: ["lowest", "highest"]
                 symfony: ["~6.4.0", "~7.4.0"]
+                include:
+                    # Symfony 8 requires PHP 8.4
+                    -   php-version: "8.4"
+                        dependencies: "lowest"
+                        symfony: "^8.0"
+                    -   php-version: "8.4"
+                        dependencies: "highest"
+                        symfony: "^8.0"
         steps:
             -   uses: "setono/sylius-plugin/dependency-analysis@v2"
                 with:
@@ -34,6 +42,14 @@ jobs:
                 php-version: ["8.2", "8.3", "8.4"]
                 dependencies: ["lowest", "highest"]
                 symfony: ["~6.4.0", "~7.4.0"]
+                include:
+                    # Symfony 8 requires PHP 8.4
+                    -   php-version: "8.4"
+                        dependencies: "lowest"
+                        symfony: "^8.0"
+                    -   php-version: "8.4"
+                        dependencies: "highest"
+                        symfony: "^8.0"
         steps:
             -   uses: "setono/sylius-plugin/static-code-analysis@v2"
                 with:
@@ -49,6 +65,14 @@ jobs:
                 php-version: ["8.2", "8.3", "8.4"]
                 dependencies: ["lowest", "highest"]
                 symfony: ["~6.4.0", "~7.4.0"]
+                include:
+                    # Symfony 8 requires PHP 8.4
+                    -   php-version: "8.4"
+                        dependencies: "lowest"
+                        symfony: "^8.0"
+                    -   php-version: "8.4"
+                        dependencies: "highest"
+                        symfony: "^8.0"
         steps:
             -   uses: "setono/sylius-plugin/unit-tests@v2"
                 with:
@@ -76,6 +100,11 @@ jobs:
                 php-version: ["8.2", "8.3", "8.4"]
                 dependencies: ["highest"]
                 symfony: ["~6.4.0", "~7.4.0"]
+                include:
+                    # Symfony 8 requires PHP 8.4
+                    -   php-version: "8.4"
+                        dependencies: "highest"
+                        symfony: "^8.0"
         steps:
             -   uses: "setono/sylius-plugin/functional-tests@v2"
                 with:
