@@ -34,11 +34,12 @@ const DEFAULTS = {
     listAddressSeparator: ', ',
 };
 
-// The token is base64url(JSON of the whole point); decoding it lets the compact summary show the chosen
-// point's details without matching it back to a (possibly regenerated) fetched point.
+// The token is base64url(JSON of the whole point), then "." and the server's signature (only the server checks
+// it); decoding the JSON part lets the compact summary show the chosen point's details without matching it back
+// to a (possibly regenerated) fetched point.
 export function decodeToken(token) {
     try {
-        let base64 = String(token).replace(/-/g, '+').replace(/_/g, '/');
+        let base64 = String(token).split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
         while (0 !== base64.length % 4) {
             base64 += '=';
         }

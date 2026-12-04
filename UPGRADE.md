@@ -26,7 +26,10 @@ Serializer. A single shop endpoint (`PickupPointsAction`) returns a plain
 `JsonResponse` built directly: a map of shipping-method code → that method's
 pickup points for the current cart. Each point carries display fields (`name`,
 `address`, `zipCode`, `city`, `latitude`, `longitude`) plus a `value` token —
-the *whole* point, base64url-encoded by `PickupPointEncoder`. The shipping page
+the *whole* point, base64url-encoded and signed by `PickupPointEncoder` (an
+HMAC keyed with `kernel.secret`, so the point submitted on checkout can only be
+one the server returned; the encoder now takes that secret as its constructor
+argument if you build it yourself). The shipping page
 fetches this **asynchronously, after it has rendered** (so a slow or down carrier
 API never blocks the page), and the framework-free shop JS — a native ES module
 (`public/js/setono-pickup-point.js`, loaded with `<script type="module">`) — builds

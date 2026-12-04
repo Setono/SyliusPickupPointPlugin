@@ -36,7 +36,9 @@ final class HasPickupPointSelectedValidator extends ConstraintValidator
             return;
         }
 
-        if (!$value->hasPickupPoint()) {
+        // A point of another provider (e.g. left over from a previously selected method) is no selection for
+        // this method: its carrier could not deliver there.
+        if (!$value->hasPickupPoint() || $value->getPickupPoint()?->provider !== $method->getPickupPointProvider()) {
             $this->context
                 ->buildViolation($constraint->pickupPointNotBlank)
                 ->addViolation()

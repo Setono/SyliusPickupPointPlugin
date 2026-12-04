@@ -6,6 +6,7 @@ namespace Setono\SyliusPickupPointPlugin\Tests\Unit\Validator\Constraints;
 
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
+use Setono\SyliusPickupPointPlugin\DTO\PickupPoint;
 use Setono\SyliusPickupPointPlugin\Model\ShipmentInterface;
 use Setono\SyliusPickupPointPlugin\Model\ShippingMethodInterface;
 use Setono\SyliusPickupPointPlugin\Validator\Constraints\HasPickupPointSelected;
@@ -40,6 +41,15 @@ final class HasPickupPointSelectedValidatorTest extends ConstraintValidatorTestC
         $this->buildViolation($constraint->pickupPointNotBlank)->assertRaised();
     }
 
+    public function testItViolatesWhenThePickupPointComesFromAnotherProvider(): void
+    {
+        $constraint = new HasPickupPointSelected();
+
+        $this->validator->validate($this->shipment(hasProvider: true, hasPickupPoint: true, pickupPointProvider: 'gls')->reveal(), $constraint);
+
+        $this->buildViolation($constraint->pickupPointNotBlank)->assertRaised();
+    }
+
     protected function createValidator(): ConstraintValidatorInterface
     {
         return new HasPickupPointSelectedValidator();
@@ -48,14 +58,23 @@ final class HasPickupPointSelectedValidatorTest extends ConstraintValidatorTestC
     /**
      * @return ObjectProphecy<ShipmentInterface>
      */
-    private function shipment(bool $hasProvider, bool $hasPickupPoint): ObjectProphecy
+    private function shipment(bool $hasProvider, bool $hasPickupPoint, string $pickupPointProvider = 'faker'): ObjectProphecy
     {
         $method = $this->prophesize(ShippingMethodInterface::class);
         $method->hasPickupPointProvider()->willReturn($hasProvider);
+        $method->getPickupPointProvider()->willReturn($hasProvider ? 'faker' : null);
+
+        $pickupPoint = null;
+        if ($hasPickupPoint) {
+            $pickupPoint = new PickupPoint();
+            $pickupPoint->provider = $pickupPointProvider;
+            $pickupPoint->id = '0';
+        }
 
         $shipment = $this->prophesize(ShipmentInterface::class);
         $shipment->getMethod()->willReturn($method->reveal());
         $shipment->hasPickupPoint()->willReturn($hasPickupPoint);
+        $shipment->getPickupPoint()->willReturn($pickupPoint);
 
         return $shipment;
     }
