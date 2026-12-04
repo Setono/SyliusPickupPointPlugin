@@ -16,7 +16,9 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services->alias(PickupPointIdentifierEncoderInterface::class, PickupPointIdentifierEncoder::class);
 
-    $services->set(PickupPointEncoder::class);
+    // Signs the pickup point tokens, so the point a shopper submits is one a provider returned
+    $services->set(PickupPointEncoder::class)
+        ->args([param('kernel.secret')]);
 
     $services->alias(PickupPointEncoderInterface::class, PickupPointEncoder::class);
 };

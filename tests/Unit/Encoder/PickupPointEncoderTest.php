@@ -15,7 +15,7 @@ final class PickupPointEncoderTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->encoder = new PickupPointEncoder();
+        $this->encoder = new PickupPointEncoder('secret');
     }
 
     public function testItRoundTripsAFullPickupPoint(): void
@@ -40,7 +40,7 @@ final class PickupPointEncoderTest extends TestCase
         $pickupPoint = new PickupPoint();
         $pickupPoint->name = 'Æøå Pakkeshop café';
 
-        self::assertSame(1, preg_match('/^[A-Za-z0-9\-_]+$/', $this->encoder->encode($pickupPoint)));
+        self::assertSame(1, preg_match('/^[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+$/', $this->encoder->encode($pickupPoint)));
     }
 
     public function testItThrowsEncodingANonUtf8String(): void
@@ -62,10 +62,58 @@ final class PickupPointEncoderTest extends TestCase
 
     public function testItThrowsDecodingATokenThatIsNotAnObject(): void
     {
-        $token = rtrim(strtr(base64_encode('123'), '+/', '-_'), '=');
+        $payload = self::base64Url('123');
 
         $this->expectException(InvalidArgumentException::class);
 
-        $this->encoder->decode($token);
+        $this->encoder->decode($payload . '.' . self::base64Url(hash_hmac('sha256', $payload, 'secret', true)));
+    }
+
+    public function testItRejectsAnUnsignedToken(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('is not signed');
+
+        $this->encoder->decode(self::base64Url('{"provider":"faker","id":"0"}'));
+    }
+
+    public function testItRejectsAPointTheShopperMadeUp(): void
+    {
+        $pickupPoint = new PickupPoint();
+        $pickupPoint->provider = 'faker';
+        $pickupPoint->id = '0';
+        $pickupPoint->name = 'Post office #0';
+
+        [, $signature] = explode('.', $this->encoder->encode($pickupPoint));
+        $forgedPayload = self::base64Url('{"provider":"faker","id":"0","name":"My home","address":"1 Any street"}');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('signature');
+
+        $this->encoder->decode($forgedPayload . '.' . $signature);
+    }
+
+    public function testItRejectsATokenSignedWithAnotherSecret(): void
+    {
+        $pickupPoint = new PickupPoint();
+        $pickupPoint->provider = 'faker';
+        $pickupPoint->id = '0';
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('signature');
+
+        $this->encoder->decode((new PickupPointEncoder('another secret'))->encode($pickupPoint));
+    }
+
+    public function testItRequiresASecret(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        new PickupPointEncoder('');
+    }
+
+    private static function base64Url(string $value): string
+    {
+        return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
     }
 }

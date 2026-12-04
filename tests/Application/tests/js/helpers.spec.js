@@ -3,7 +3,7 @@ import { decodeToken, identity, addressLine } from '../../../../public/js/setono
 import { tokenFor } from './fixtures.js';
 
 describe('decodeToken', () => {
-    it('round-trips a base64url JSON token (incl. UTF-8)', () => {
+    it('decodes the JSON part of a signed token (incl. UTF-8)', () => {
         const token = tokenFor({ provider: 'gls', id: '42', name: 'Kiosk Ø', city: 'København' });
         expect(decodeToken(token)).toMatchObject({ provider: 'gls', id: '42', name: 'Kiosk Ø', city: 'København' });
     });
