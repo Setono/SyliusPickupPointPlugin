@@ -43,9 +43,7 @@ final class FakerProvider extends Provider
 
     private function createFakePickupPoint(string $index, ?string $countryCode = null): PickupPoint
     {
-        if (null === $countryCode) {
-            $countryCode = $this->faker->countryCode;
-        }
+        $countryCode ??= $this->faker->countryCode;
 
         $pickupPoint = new PickupPoint();
         $pickupPoint->provider = $this->getCode();
