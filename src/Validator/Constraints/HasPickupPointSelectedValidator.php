@@ -36,9 +36,12 @@ final class HasPickupPointSelectedValidator extends ConstraintValidator
             return;
         }
 
+        // Both violations go to the path `pickupPoint`, where the form maps them to that field, whose errors the shipping
+        // step renders. At the shipment itself they would bubble up to the root form, whose errors this step doesn't show.
         if (!$value->hasPickupPoint()) {
             $this->context
                 ->buildViolation($constraint->pickupPointNotBlank)
+                ->atPath('pickupPoint')
                 ->addViolation()
             ;
 
@@ -49,6 +52,7 @@ final class HasPickupPointSelectedValidator extends ConstraintValidator
         if ($value->getPickupPoint()?->provider !== $method->getPickupPointProvider()) {
             $this->context
                 ->buildViolation($constraint->pickupPointOfOtherProvider)
+                ->atPath('pickupPoint')
                 ->addViolation()
             ;
         }

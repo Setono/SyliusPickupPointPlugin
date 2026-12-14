@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: O ponto de recolha não pode estar vazio.
             other_provider: O ponto de recolha não pertence ao método de envio selecionado.
+            invalid: Selecione novamente o ponto de recolha.

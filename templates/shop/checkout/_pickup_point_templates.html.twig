@@ -35,9 +35,12 @@
 {% block setono_sylius_pickup_point_list %}
     <template id="setono-pickup-point-list">
         <div>
-            <div class="d-flex justify-content-between align-items-center gap-2 mb-2" data-role="header" hidden>
-                <div class="small text-body-secondary">{{ 'setono_sylius_pickup_point.ui.currently'|trans }} <span class="fw-bold text-body" data-slot="current-name"></span></div>
-                <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" data-action="keep">{{ 'setono_sylius_pickup_point.ui.keep_this'|trans }}</button>
+            {# `hidden` sits on a wrapper: on the flex row, `d-flex` (display: flex !important) would override it #}
+            <div data-role="header" hidden>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <div class="small text-body-secondary">{{ 'setono_sylius_pickup_point.ui.currently'|trans }} <span class="fw-bold text-body" data-slot="current-name"></span></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" data-action="keep">{{ 'setono_sylius_pickup_point.ui.keep_this'|trans }}</button>
+                </div>
             </div>
             <div class="setono-pickup-point__list list-group" data-role="list"></div>
         </div>

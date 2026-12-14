@@ -31,6 +31,8 @@ final class PickupPointType extends AbstractType
     {
         $resolver->setDefaults([
             'error_bubbling' => false,
+            // A token the transformer rejects, e.g. one signed before kernel.secret changed: the shopper picks again.
+            'invalid_message' => 'setono_pickup_point.shipment.pickup_point.invalid',
             // The model data is a PickupPoint object but the transformer renders it as a string token;
             // null data_class stops Symfony expecting the view data to be an object.
             'data_class' => null,

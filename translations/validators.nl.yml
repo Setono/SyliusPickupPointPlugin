@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: Afhaalpunt mag niet leeg zijn.
             other_provider: Het afhaalpunt hoort niet bij de geselecteerde verzendmethode.
+            invalid: Selecteer het afhaalpunt opnieuw.

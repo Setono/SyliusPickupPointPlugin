@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: Hentested kan ikke være tomt.
             other_provider: Hentestedet hører ikke til den valgte leveringsmetoden.
+            invalid: Velg hentestedet på nytt.

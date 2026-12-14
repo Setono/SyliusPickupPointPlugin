@@ -8,8 +8,11 @@ use Setono\SyliusPickupPointPlugin\DTO\PickupPoint;
 use Setono\SyliusPickupPointPlugin\Encoder\PickupPointEncoder;
 use Setono\SyliusPickupPointPlugin\Form\DataTransformer\PickupPointTransformer;
 use Setono\SyliusPickupPointPlugin\Form\Type\PickupPointType;
+use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
+use Symfony\Component\Validator\Validation;
 
 /**
  * Verifies — without booting the kernel — that the hidden field round-trips the chosen point through its
@@ -69,12 +72,24 @@ final class PickupPointTypeTest extends TypeTestCase
         self::assertNull($form->getData());
     }
 
+    public function testARejectedTokenAsksTheShopperToChooseThePickupPointAgain(): void
+    {
+        $form = $this->factory->create(PickupPointType::class);
+        $form->submit('!!! not a valid token !!!');
+
+        $errors = iterator_to_array($form->getErrors());
+        self::assertCount(1, $errors);
+        self::assertInstanceOf(FormError::class, $errors[0]);
+        self::assertSame('setono_pickup_point.shipment.pickup_point.invalid', $errors[0]->getMessageTemplate());
+    }
+
     protected function getExtensions(): array
     {
         return [
             new PreloadedExtension([
                 new PickupPointType(new PickupPointTransformer($this->encoder)),
             ], []),
+            new ValidatorExtension(Validation::createValidator()),
         ];
     }
 }

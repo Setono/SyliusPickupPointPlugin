@@ -12,7 +12,9 @@
  * It has two states: a compact summary of the chosen point (with a "Change" button) and an expandable list of
  * points (with a "Selected" badge on the current one and a "Keep this" shortcut). Selecting a point writes its
  * opaque token into the hidden input, which the server decodes on submit (no re-fetch). If a template is
- * absent the chooser renders nothing rather than building markup of its own.
+ * absent the chooser renders nothing rather than building markup of its own. When the server rejected the submitted
+ * point, its field carries `data-pickup-point-rejected`: the chooser empties the field, skips auto-select and opens
+ * the list.
  *
  * Extension points for plugin users:
  *   - subclass {@link PickupPointChooser} and register it on `window.SetonoSyliusPickupPointChooser` to override
@@ -128,11 +130,18 @@ export class PickupPointChooser {
         this.mode = 'summary';
         // null = loading, false = failed, object = points keyed by shipping method code.
         this.data = null;
+        // Holds for the whole page, like the server's message above the method list: no point is auto-selected.
+        this.rejected = field.hasAttribute('data-pickup-point-rejected');
     }
 
     start() {
         if (null === this.input) {
             return;
+        }
+
+        if (this.rejected) {
+            this.input.value = '';
+            this.mode = 'list';
         }
 
         const self = this;
@@ -217,7 +226,7 @@ export class PickupPointChooser {
 
         // Pre-select the nearest point so the shopper lands on the most likely choice in the compact summary
         // instead of an open list; they can still open the list to pick another.
-        if ('' === this.input.value && Array.isArray(points)) {
+        if (!this.rejected && '' === this.input.value && Array.isArray(points)) {
             const autoIndex = this.shouldAutoSelect(points);
             if (autoIndex >= 0 && autoIndex < points.length) {
                 this.selectPoint(points[autoIndex], 'auto', false);

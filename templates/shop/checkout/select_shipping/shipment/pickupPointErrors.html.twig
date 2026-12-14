@@ -1,0 +1,8 @@
+{% set form = hookable_metadata.context.form %}
+
+{# Why the submitted pickup point was rejected, above the shipment's method list where Sylius shows the method's own errors #}
+{% if form.pickupPoint is defined and not form.pickupPoint.vars.valid %}
+    <div class="mb-3">
+        {{ form_errors(form.pickupPoint) }}
+    </div>
+{% endif %}

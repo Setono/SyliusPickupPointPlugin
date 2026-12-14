@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: Pickup point cannot be blank.
             other_provider: The pickup point does not belong to the selected shipping method.
+            invalid: Please select the pickup point again.

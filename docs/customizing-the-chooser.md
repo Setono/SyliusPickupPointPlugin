@@ -19,6 +19,10 @@ The JavaScript only reads these hooks, so keep them on the right elements:
 - `[data-action="change|keep"]` — buttons the script wires up.
 - `[data-state="loading|empty|error"]` — the message spans.
 
+The script shows and hides `[data-role="required|header|badge"]` and the `[data-state]` spans with the `hidden`
+attribute, so don't put a Bootstrap display utility such as `d-flex` on those elements themselves: its
+`!important` overrides `hidden`. Put it on an inner wrapper instead.
+
 The five templates are `#setono-pickup-point-section`, `-summary`, `-list`, `-row` and `-message`.
 
 ## 2. Toggle behaviour — `window.setonoSyliusPickupPointConfig`
@@ -74,3 +78,11 @@ Override one of the seams: `renderRow`, `renderSummary`, `renderList`, `formatAd
 
 Because module scripts are deferred and `DOMContentLoaded` waits for them, your registration runs before the
 chooser's boot reads the global — no ordering tricks needed.
+
+## After the server rejects the pickup point
+
+When the shipping step is submitted without a valid pickup point (none, one of another provider, or a token that
+no longer verifies), the server renders the reason above the shipment's method list, and the field wrapper
+carries `data-pickup-point-rejected`. The chooser then starts with an empty field and the list open
+(`chooser.rejected` is `true`), and doesn't call `shouldAutoSelect` on that page: the shopper picks the point
+again.
