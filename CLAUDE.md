@@ -106,3 +106,7 @@ The five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`,
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Asking questions
+
+When a skill asks questions, grilling in `/grilling`, `/grill-me` and `/grill-with-docs` included, ask them through the harness's native question tool (`AskUserQuestion` in Claude Code), not as plain chat text. The skills ask in chat text so they stay harness-neutral, and leave this choice to each repo's `CLAUDE.md`: see [Grilling through the harness's native question tool](https://github.com/mattpocock/skills/blob/main/.out-of-scope/native-question-tool.md).
