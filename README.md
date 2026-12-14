@@ -21,10 +21,10 @@ Add a pickup-point chooser to your shipping checkout step.
 
 ## Compatibility
 
-| Plugin | Sylius        | PHP    | Symfony            |
-|--------|---------------|--------|--------------------|
-| 2.x    | `^2.0`        | `>=8.2`| `^6.4 \|\| ^7.4`   |
-| 1.x    | `^1.0`        | `>=8.1`| `^5.4 \|\| ^6.0`   |
+| Plugin | Sylius        | PHP    | Symfony                     |
+|--------|---------------|--------|-----------------------------|
+| 2.x    | `^2.0`        | `>=8.2`| `^6.4 \|\| ^7.4 \|\| ^8.0`  |
+| 1.x    | `^1.0`        | `>=8.1`| `^5.4 \|\| ^6.0`            |
 
 Migrating from 1.x to 2.x: see [UPGRADE.md](UPGRADE.md).
 
