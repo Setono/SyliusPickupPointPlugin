@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Пункт видачі не може бути порожнім.
+            other_provider: Пункт видачі не належить до вибраного способу доставки.

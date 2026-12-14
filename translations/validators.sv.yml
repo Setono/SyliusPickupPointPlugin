@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Utlämningsställe får inte vara tomt.
+            other_provider: Utlämningsstället hör inte till det valda leveranssättet.

@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Le point de retrait ne peut pas être vide.
+            other_provider: Le point de retrait ne correspond pas au mode de livraison sélectionné.

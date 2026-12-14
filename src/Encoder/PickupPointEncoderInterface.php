@@ -16,9 +16,10 @@ interface PickupPointEncoderInterface
     public function encode(PickupPoint $pickupPoint): string;
 
     /**
-     * Reverses {@see encode()}.
+     * Reverses {@see encode()}, accepting only a token this encoder produced: the checkout persists the decoded
+     * point without asking the provider again, so a token a shopper made up must not decode.
      *
-     * @throws \InvalidArgumentException if the token is malformed
+     * @throws \InvalidArgumentException if the token is malformed or was not produced by this encoder
      */
     public function decode(string $value): PickupPoint;
 }

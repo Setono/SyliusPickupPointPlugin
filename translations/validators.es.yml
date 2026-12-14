@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: El punto de recogida no puede estar vacío.
+            other_provider: El punto de recogida no corresponde al método de envío seleccionado.

@@ -16,7 +16,8 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services->alias(PickupPointIdentifierEncoderInterface::class, PickupPointIdentifierEncoder::class);
 
-    $services->set(PickupPointEncoder::class);
+    $services->set(PickupPointEncoder::class)
+        ->args([param('kernel.secret')]);
 
     $services->alias(PickupPointEncoderInterface::class, PickupPointEncoder::class);
 };

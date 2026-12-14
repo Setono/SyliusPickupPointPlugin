@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Punctul de ridicare nu poate fi gol.
+            other_provider: Punctul de ridicare nu aparține metodei de livrare selectate.

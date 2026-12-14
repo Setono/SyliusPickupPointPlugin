@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Afhentningssted skal udfyldes.
+            other_provider: Afhentningsstedet hører ikke til den valgte leveringsmetode.
