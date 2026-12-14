@@ -11,12 +11,48 @@ use Setono\SyliusPickupPointPlugin\Model\ShipmentInterface;
 use Setono\SyliusPickupPointPlugin\Model\ShippingMethodInterface;
 use Setono\SyliusPickupPointPlugin\Validator\Constraints\HasPickupPointSelected;
 use Setono\SyliusPickupPointPlugin\Validator\Constraints\HasPickupPointSelectedValidator;
+use Sylius\Component\Core\Model\ShippingMethodInterface as BaseShippingMethodInterface;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 final class HasPickupPointSelectedValidatorTest extends ConstraintValidatorTestCase
 {
     use ProphecyTrait;
+
+    public function testItIgnoresAnEmptyValue(): void
+    {
+        $this->validator->validate(null, new HasPickupPointSelected());
+        $this->validator->validate('', new HasPickupPointSelected());
+
+        $this->assertNoViolation();
+    }
+
+    public function testItRejectsAnotherConstraint(): void
+    {
+        $this->expectException(UnexpectedTypeException::class);
+
+        $this->validator->validate($this->shipment(hasProvider: true, hasPickupPoint: false)->reveal(), new NotBlank());
+    }
+
+    public function testItIgnoresAValueThatIsNotAShipment(): void
+    {
+        $this->validator->validate(new \stdClass(), new HasPickupPointSelected());
+
+        $this->assertNoViolation();
+    }
+
+    public function testItIgnoresAMethodThatCannotHaveAPickupPointProvider(): void
+    {
+        $shipment = $this->prophesize(ShipmentInterface::class);
+        $shipment->getMethod()->willReturn($this->prophesize(BaseShippingMethodInterface::class)->reveal());
+        $shipment->hasPickupPoint()->willReturn(false);
+
+        $this->validator->validate($shipment->reveal(), new HasPickupPointSelected());
+
+        $this->assertNoViolation();
+    }
 
     public function testItDoesNotViolateWhenTheMethodHasNoPickupPointProvider(): void
     {

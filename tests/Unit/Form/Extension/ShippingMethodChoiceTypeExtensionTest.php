@@ -50,6 +50,18 @@ final class ShippingMethodChoiceTypeExtensionTest extends TestCase
         self::assertSame([], ($this->choiceAttr($this->prophesize(ProviderRegistryInterface::class)->reveal()))($method->reveal()));
     }
 
+    public function testItStampsNothingOnMethodsWhoseProviderIsNotRegistered(): void
+    {
+        $registry = $this->prophesize(ProviderRegistryInterface::class);
+        $registry->has('gone')->willReturn(false);
+
+        $method = $this->prophesize(PickupPointProviderAwareInterface::class);
+        $method->hasPickupPointProvider()->willReturn(true);
+        $method->getPickupPointProvider()->willReturn('gone');
+
+        self::assertSame([], ($this->choiceAttr($registry->reveal()))($method->reveal()));
+    }
+
     private function createExtension(): ShippingMethodChoiceTypeExtension
     {
         return new ShippingMethodChoiceTypeExtension(

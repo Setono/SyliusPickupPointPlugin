@@ -7,8 +7,7 @@ parameters:
 
     excludePaths:
         - tests/Application/*
-        # Carrier-specific providers reference classes from `suggest`-only bundles
-        # that are not installed in this plugin's dev environment.
+        # The carrier providers don't pass PHPStan yet: https://github.com/Setono/SyliusPickupPointPlugin/issues/121
         - src/Provider/DAOProvider.php
         - src/Provider/GlsProvider.php
         - src/Provider/PostNordProvider.php

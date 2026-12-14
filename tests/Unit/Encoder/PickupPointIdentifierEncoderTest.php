@@ -63,6 +63,16 @@ final class PickupPointIdentifierEncoderTest extends TestCase
         $this->encoder->decode('!!! not base64 or json !!!');
     }
 
+    public function testItThrowsWhenTheTokenIsNotAnObject(): void
+    {
+        $token = rtrim(strtr(base64_encode('123'), '+/', '-_'), '=');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('does not decode to an object');
+
+        $this->encoder->decode($token);
+    }
+
     public function testItThrowsWhenTheTokenLacksProviderAndId(): void
     {
         $json = json_encode(['foo' => 'bar'], \JSON_THROW_ON_ERROR);
