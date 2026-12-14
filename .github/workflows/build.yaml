@@ -92,8 +92,6 @@ jobs:
         steps:
             -   uses: "setono/sylius-plugin/code-coverage@v2"
                 with:
-                    # Sylius 2.3's admin assets require Node.js 22.13+; the action defaults to Node.js 20
-                    node-version: "22"
                     # Covers the unit suite (the action runs phpunit with pcov + uploads to Codecov); the
                     # functional suite is excluded because it needs a database this job does not provision.
                     # CODECOV_TOKEN must be set in the repository secrets.
@@ -121,8 +119,6 @@ jobs:
         steps:
             -   uses: "setono/sylius-plugin/functional-tests@v2"
                 with:
-                    # Sylius 2.3's admin assets require Node.js 22.13+; the action defaults to Node.js 20
-                    node-version: "22"
                     php-version: "${{ matrix.php-version }}"
                     dependencies: "${{ matrix.dependencies }}"
                     symfony: "${{ matrix.symfony }}"
