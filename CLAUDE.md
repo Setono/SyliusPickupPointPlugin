@@ -92,3 +92,17 @@ When adding/changing a provider, the work happens in three places: the `Provider
 - The `composer checks` job validates `composer.json` *and* runs `composer normalize --dry-run` — after editing `composer.json`, run `composer normalize` locally.
 - The plugin's templates and config live at repo-root `templates/` and `config/` (moved out of `src/Resources/` in the 2.x layout). Lint twig with `(cd tests/Application && bin/console lint:twig ../../templates)`, valid against the test kernel.
 - `dependency-analysis` job runs `composer-require-checker` and `composer-unused` on a `require-dev`-stripped composer.json — only declare runtime deps that are actually used in `src/`, and don't leave unused ones.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in this repo's GitHub Issues (`Setono/SyliusPickupPointPlugin`), through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
