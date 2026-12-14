@@ -5,28 +5,33 @@ declare(strict_types=1);
 namespace Setono\SyliusPickupPointPlugin\Tests\Unit\Form\Extension;
 
 use PHPUnit\Framework\TestCase;
-use Prophecy\Argument;
-use Prophecy\PhpUnit\ProphecyTrait;
 use Setono\SyliusPickupPointPlugin\Form\Extension\ShippingMethodTypeExtension;
+use Sylius\Bundle\ShippingBundle\Form\Type\ShippingMethodType;
 use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Forms;
 
 final class ShippingMethodTypeExtensionTest extends TestCase
 {
-    use ProphecyTrait;
-
     public function testItIsAnAbstractTypeExtension(): void
     {
         self::assertInstanceOf(AbstractTypeExtension::class, new ShippingMethodTypeExtension([]));
     }
 
-    public function testItBuildsFormWithoutErrors(): void
+    public function testItExtendsShippingMethodType(): void
     {
-        $extension = new ShippingMethodTypeExtension([]);
+        self::assertSame([ShippingMethodType::class], [...ShippingMethodTypeExtension::getExtendedTypes()]);
+    }
 
-        $builder = $this->prophesize(FormBuilderInterface::class);
-        $builder->add(Argument::type('string'), Argument::type('string'), Argument::any())->willReturn($builder->reveal());
+    public function testItAddsAnOptionalChoiceOfTheProvidersByName(): void
+    {
+        $builder = Forms::createFormFactory()->createBuilder();
 
-        $extension->buildForm($builder->reveal(), []);
+        (new ShippingMethodTypeExtension(['gls' => 'GLS', 'post_nord' => 'PostNord']))->buildForm($builder, []);
+
+        $field = $builder->get('pickupPointProvider');
+        self::assertInstanceOf(ChoiceType::class, $field->getType()->getInnerType());
+        self::assertFalse($field->getRequired());
+        self::assertSame(['GLS' => 'gls', 'PostNord' => 'post_nord'], $field->getOption('choices'));
     }
 }

@@ -17,6 +17,7 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Order\Context\CartContextInterface;
 use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -39,6 +40,70 @@ final class PickupPointsActionTest extends TestCase
 
         self::assertInstanceOf(JsonResponse::class, $response);
         self::assertSame([], $this->decode($response));
+    }
+
+    public function testItReturnsAnEmptyResponseWhenTheCartIsNotACoreOrder(): void
+    {
+        $cartContext = $this->createMock(CartContextInterface::class);
+        $cartContext->method('getCart')->willReturn($this->createMock(BaseOrderInterface::class));
+
+        $resolver = $this->createMock(ShippingMethodsResolverInterface::class);
+        $resolver->expects(self::never())->method('getSupportedMethods');
+
+        $action = new PickupPointsAction(
+            $cartContext,
+            $this->createMock(ProviderRegistryInterface::class),
+            $this->createMock(PickupPointEncoderInterface::class),
+            $resolver,
+        );
+
+        self::assertSame([], $this->decode($action()));
+    }
+
+    public function testItSkipsAPointThatCannotBeEncodedButKeepsTheOthers(): void
+    {
+        $unencodable = new PickupPoint();
+        $unencodable->name = "Bad \xB1 bytes";
+
+        $encodable = new PickupPoint();
+        $encodable->name = 'Good point';
+
+        $provider = $this->createMock(ProviderInterface::class);
+        $provider->method('findPickupPoints')->willReturn([$unencodable, $encodable]);
+
+        $registry = $this->createMock(ProviderRegistryInterface::class);
+        $registry->method('has')->with('faker')->willReturn(true);
+        $registry->method('get')->with('faker')->willReturn($provider);
+
+        $encoder = $this->createMock(PickupPointEncoderInterface::class);
+        $encoder->method('encode')->willReturnCallback(static function (PickupPoint $pickupPoint) use ($unencodable): string {
+            if ($pickupPoint === $unencodable) {
+                throw new \JsonException('Malformed UTF-8 characters');
+            }
+
+            return 'good-token';
+        });
+
+        $action = new PickupPointsAction(
+            $this->cartContextWithOneShipment(),
+            $registry,
+            $encoder,
+            $this->resolverReturning($this->pickupMethod('UPS_PICKUP', 'faker')),
+        );
+
+        self::assertSame([
+            'UPS_PICKUP' => [
+                [
+                    'value' => 'good-token',
+                    'name' => 'Good point',
+                    'address' => null,
+                    'zipCode' => null,
+                    'city' => null,
+                    'latitude' => null,
+                    'longitude' => null,
+                ],
+            ],
+        ], $this->decode($action()));
     }
 
     public function testItKeysEncodedPointsByPickupCapableMethodCode(): void

@@ -55,9 +55,12 @@ final class PickupPointEncoderTest extends TestCase
 
     public function testItThrowsDecodingInvalidBase64(): void
     {
-        $this->expectException(InvalidArgumentException::class);
+        $payload = '!!! not base64 !!!';
 
-        $this->encoder->decode('!!! not base64 !!!');
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('is not valid base64');
+
+        $this->encoder->decode($payload . '.' . self::base64Url(hash_hmac('sha256', $payload, 'secret', true)));
     }
 
     public function testItThrowsDecodingATokenThatIsNotAnObject(): void

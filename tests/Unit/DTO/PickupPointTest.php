@@ -39,6 +39,23 @@ final class PickupPointTest extends TestCase
         self::assertSame([], $pickupPoint->metadata);
     }
 
+    public function testItStringifiesNumbersDecodedFromJson(): void
+    {
+        $pickupPoint = PickupPoint::fromArray(['provider' => 'gls', 'id' => 123, 'zipCode' => 9000, 'latitude' => 57.0488]);
+
+        self::assertSame('123', $pickupPoint->id);
+        self::assertSame('9000', $pickupPoint->zipCode);
+        self::assertSame('57.0488', $pickupPoint->latitude);
+    }
+
+    public function testItDropsAFieldThatIsNeitherAStringNorANumber(): void
+    {
+        $pickupPoint = PickupPoint::fromArray(['provider' => 'gls', 'id' => '1', 'name' => false, 'city' => ['Aalborg']]);
+
+        self::assertNull($pickupPoint->name);
+        self::assertNull($pickupPoint->city);
+    }
+
     public function testItDefaultsMetadataToAnEmptyArrayWhenItIsNotAnArray(): void
     {
         $pickupPoint = PickupPoint::fromArray(['provider' => 'gls', 'id' => '1', 'metadata' => 'not-an-array']);

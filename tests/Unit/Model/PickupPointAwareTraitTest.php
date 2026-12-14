@@ -131,6 +131,19 @@ final class PickupPointAwareTraitTest extends TestCase
         self::assertEquals($pickupPoint, $reader->getPickupPoint());
     }
 
+    public function testItKeepsTheDeprecatedPickupPointId(): void
+    {
+        $subject = $this->getSubject();
+
+        self::assertFalse($subject->hasPickupPointId());
+        self::assertNull($subject->getPickupPointId());
+
+        $subject->setPickupPointId('gls---12345---DK');
+
+        self::assertTrue($subject->hasPickupPointId());
+        self::assertSame('gls---12345---DK', $subject->getPickupPointId());
+    }
+
     public function testItResetsToNoPickupPoint(): void
     {
         $subject = $this->getSubject();
