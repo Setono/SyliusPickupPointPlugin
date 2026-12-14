@@ -206,8 +206,8 @@ wire-format string is gone.
 The checkout no longer round-trips a point *identifier*. Each pickup point in
 the AJAX response carries a `value` token produced by
 `Setono\SyliusPickupPointPlugin\Encoder\PickupPointEncoder` — base64url-encoded
-JSON of the *whole* DTO. The shop JS uses that token as the chosen radio's value
-and writes it into the hidden input; on submit
+JSON of the *whole* DTO, signed with an HMAC. The shop JS uses that token as
+the chosen radio's value and writes it into the hidden input; on submit
 `Setono\SyliusPickupPointPlugin\Form\DataTransformer\PickupPointTransformer`
 decodes it straight back into the `PickupPoint`. Nothing is re-resolved through
 the provider, so a slow or down carrier never blocks the submit and the

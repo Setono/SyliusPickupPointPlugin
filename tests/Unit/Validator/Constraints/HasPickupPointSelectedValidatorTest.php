@@ -47,7 +47,7 @@ final class HasPickupPointSelectedValidatorTest extends ConstraintValidatorTestC
 
         $this->validator->validate($this->shipment(hasProvider: true, hasPickupPoint: true, pickupPointProvider: 'gls')->reveal(), $constraint);
 
-        $this->buildViolation($constraint->pickupPointNotBlank)->assertRaised();
+        $this->buildViolation($constraint->pickupPointOfOtherProvider)->assertRaised();
     }
 
     protected function createValidator(): ConstraintValidatorInterface

@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Výdejní místo nesmí být prázdné.
+            other_provider: Výdejní místo nepatří k vybranému způsobu dopravy.

@@ -48,8 +48,8 @@ export function tokenFor(point) {
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '.c2lnbmF0dXJl';
 }
 
-// A "fetched point" as the endpoint returns it: flat display fields + the opaque `value` token (base64url of
-// the full pickup point, carrying provider/id/country/metadata used by decodeToken/identity).
+// A "fetched point" as the endpoint returns it: flat display fields + the opaque `value` token (the signed full
+// pickup point, carrying provider/id/country/metadata used by decodeToken/identity).
 export function makePoint(overrides = {}) {
     const full = Object.assign(
         { provider: 'faker', id: '0', name: 'Post office #0', address: 'Main Street 1', zipCode: '9000', city: 'Aalborg', country: 'DK', latitude: '57.0', longitude: '9.9', metadata: [] },

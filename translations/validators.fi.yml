@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Noutopiste ei voi olla tyhjä.
+            other_provider: Noutopiste ei kuulu valittuun toimitustapaan.

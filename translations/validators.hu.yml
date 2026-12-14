@@ -2,3 +2,4 @@ setono_pickup_point:
     shipment:
         pickup_point:
             not_blank: Az átvételi pont nem lehet üres.
+            other_provider: Az átvételi pont nem tartozik a kiválasztott szállítási módhoz.
