@@ -69,8 +69,9 @@ export function makePoints(count, provider = 'faker') {
 }
 
 // Builds the minimal checkout DOM the chooser needs: the <template>s, a shipping-method radio inside a `.card`,
-// and the field wrapper with the hidden input.
-export function buildDom({ provider = 'faker', methodValue = 'faker', checked = true, templates = true } = {}) {
+// and the field wrapper with the hidden input. `rejected` marks the field as the server renders it after rejecting
+// the submitted point.
+export function buildDom({ provider = 'faker', methodValue = 'faker', checked = true, templates = true, rejected = false } = {}) {
     document.body.innerHTML = '';
 
     if (templates) {
@@ -94,6 +95,9 @@ export function buildDom({ provider = 'faker', methodValue = 'faker', checked = 
 
     const field = document.createElement('div');
     field.setAttribute('data-pickup-point-field', '');
+    if (rejected) {
+        field.setAttribute('data-pickup-point-rejected', '');
+    }
     const input = document.createElement('input');
     input.type = 'hidden';
     input.name = 'sylius_shop_checkout_select_shipping[shipments][0][pickupPoint]';

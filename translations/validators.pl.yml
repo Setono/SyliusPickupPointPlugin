@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: Punkt odbioru nie może być pusty.
             other_provider: Punkt odbioru nie należy do wybranej metody dostawy.
+            invalid: Wybierz ponownie punkt odbioru.

@@ -6,8 +6,10 @@
         public/js/setono-pickup-point.js, which clones the <template>s from `_pickup_point_templates.html.twig`
         and inserts the result into the selected pickup-capable shipping method's card — the points are fetched
         asynchronously after the page has rendered, so a slow/down provider never blocks the page.
+        `data-pickup-point-rejected` tells the script the server rejected the submitted point; why shows above the
+        method list (pickupPointErrors.html.twig).
     #}
-    <div data-pickup-point-field hidden>
+    <div data-pickup-point-field{% if not form.pickupPoint.vars.valid %} data-pickup-point-rejected{% endif %} hidden>
         {{ form_widget(form.pickupPoint, {'attr': {'data-pickup-point-input': ''}}) }}
     </div>
 {% endif %}

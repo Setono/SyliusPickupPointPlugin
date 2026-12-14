@@ -3,3 +3,4 @@ setono_pickup_point:
         pickup_point:
             not_blank: Abholstation darf nicht leer sein.
             other_provider: Die Abholstation gehört nicht zur gewählten Versandart.
+            invalid: Bitte wählen Sie die Abholstation erneut aus.

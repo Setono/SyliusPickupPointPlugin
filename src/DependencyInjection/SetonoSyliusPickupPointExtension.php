@@ -96,6 +96,10 @@ final class SetonoSyliusPickupPointExtension extends Extension implements Prepen
                     ],
                 ],
                 'sylius_shop.checkout.select_shipping.content.form.shipments.shipment' => [
+                    'pickup_point_errors' => [
+                        'template' => '@SetonoSyliusPickupPointPlugin/shop/checkout/select_shipping/shipment/pickupPointErrors.html.twig',
+                        'priority' => 50,
+                    ],
                     'pickup_point' => [
                         'template' => '@SetonoSyliusPickupPointPlugin/shop/checkout/select_shipping/shipment/pickupPoint.html.twig',
                         'priority' => -100,
