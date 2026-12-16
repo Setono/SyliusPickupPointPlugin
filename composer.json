@@ -101,6 +101,9 @@
             "php-http/discovery": true,
             "symfony/thanks": false
         },
+        "audit": {
+            "block-insecure": false
+        },
         "sort-packages": true
     },
     "scripts": {
