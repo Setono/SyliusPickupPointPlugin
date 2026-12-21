@@ -1,0 +1,37 @@
+{#
+    The pickup point(s) an order is shipped to, in the shop order summary (the checkout complete step and the
+    customer's order page). When the order's only shipment goes to a pickup point, the plugin hides Sylius'
+    "Shipping address" card (see SetonoSyliusPickupPointExtension::prepend()), and the shipping address, which
+    is the customer's own, only names who collects the parcel.
+#}
+{% set order = hookable_metadata.context.order %}
+{% set shipments = order.shipments|filter(shipment => shipment.pickupPoint is not null) %}
+
+{% if shipments is not empty %}
+    <div class="col-12 col-md-6 mb-3 setono-sylius-pickup-point-summary">
+        <div class="card border-0 bg-body-tertiary">
+            <div class="card-header">{{ 'setono_sylius_pickup_point.form.shipment.pickup_point'|trans }}</div>
+            <div class="card-body">
+                <div class="d-flex flex-column gap-3">
+                    {% for shipment in shipments %}
+                        {% set pickupPoint = shipment.pickupPoint %}
+                        <address class="d-flex flex-column mb-0">
+                            <strong>{{ pickupPoint.name }}</strong>
+                            {% if pickupPoint.address %}<span>{{ pickupPoint.address }}</span>{% endif %}
+                            <span>{{ pickupPoint.city }}{{ pickupPoint.city and pickupPoint.zipCode ? ', ' }}{{ pickupPoint.zipCode }}</span>
+                            {% if pickupPoint.country %}<span>{{ pickupPoint.country|sylius_country_name|upper }}</span>{% endif %}
+                        </address>
+                    {% endfor %}
+                </div>
+
+                {% if order.shippingAddress is not null %}
+                    <div class="mt-3">
+                        <span class="text-body-secondary">{{ 'setono_sylius_pickup_point.ui.collected_by'|trans }}</span>
+                        <strong>{{ order.shippingAddress.fullName }}</strong>
+                        {% if order.shippingAddress.phoneNumber %}<span class="text-body-secondary">· {{ order.shippingAddress.phoneNumber }}</span>{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}

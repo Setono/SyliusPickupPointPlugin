@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Behold denne
         currently: 'Nuværende:'
         selected: Valgt
+        collected_by: Afhentes af
     form:
         shipment:
             pickup_point: Afhentningssted

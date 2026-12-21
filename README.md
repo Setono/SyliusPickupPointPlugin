@@ -38,6 +38,26 @@ expand the list to pick another.
 
 ![Screenshot showing checkout select shipping step with pickup points available](docs/images/shop-checkout-select-shipping-pickup-point.png)
 
+The order summary, on the checkout complete step and the customer's order page, shows the pickup point the order
+is shipped to, and who collects the parcel (the name and phone number of the shipping address, which stays the
+customer's). When the order's only shipment goes to a pickup point, Sylius' "Shipping address" card is hidden. That
+takes `sylius/twig-hooks` hookable conditions, so not on Sylius 2.0 to 2.2, nor on Sylius 2.3 with twig-hooks 0.12:
+there, both cards are shown.
+
+To keep Sylius' "Shipping address" card, or to remove the pickup point card (keep the `shipping` part only where the
+card is hidden: without hookable conditions, twig-hooks rejects the `condition` key):
+
+```yaml
+# config/packages/setono_sylius_pickup_point.yaml
+sylius_twig_hooks:
+    hooks:
+        'sylius_shop.shared.order.show.summary.addresses':
+            shipping:
+                condition: ~ # always show Sylius' "Shipping address" card
+            pickup_point:
+                enabled: false # remove the pickup point card
+```
+
 ### Admin
 
 On the order you can see what pickup point the customer has chosen.

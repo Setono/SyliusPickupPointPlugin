@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Ponechat toto
         currently: 'Aktuálně:'
         selected: Vybráno
+        collected_by: Vyzvedne
     form:
         shipment:
             pickup_point: Výdejní místo
