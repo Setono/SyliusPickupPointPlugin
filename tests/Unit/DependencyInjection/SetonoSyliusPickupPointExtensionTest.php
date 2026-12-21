@@ -11,6 +11,8 @@ use Setono\SyliusPickupPointPlugin\Provider\FakerProvider;
 use Setono\SyliusPickupPointPlugin\Registry\ProviderRegistry;
 use Symfony\Component\DependencyInjection\Compiler\AttributeAutoconfigurationPass;
 use Symfony\Component\DependencyInjection\Compiler\ResolveInstanceofConditionalsPass;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Extension\Extension;
 
 final class SetonoSyliusPickupPointExtensionTest extends AbstractExtensionTestCase
 {
@@ -92,6 +94,65 @@ final class SetonoSyliusPickupPointExtensionTest extends AbstractExtensionTestCa
         $this->load(['providers' => [$provider => true]]);
 
         $this->assertContainerBuilderHasService('setono_sylius_pickup_point.provider.' . $provider);
+    }
+
+    public function testItShowsThePickupPointInTheShopOrderSummary(): void
+    {
+        $addresses = $this->prependedOrderSummaryAddresses(withShopBundle: true);
+
+        self::assertSame(
+            '@SetonoSyliusPickupPointPlugin/shop/order/show/summary/addresses/pickupPoint.html.twig',
+            $addresses['pickup_point']['template'] ?? null,
+        );
+    }
+
+    public function testItHidesTheShippingAddressOfAPickupPointOrderWhenTheHookablesSupportConditions(): void
+    {
+        $addresses = $this->prependedOrderSummaryAddresses(withShopBundle: true);
+
+        // CI runs this against twig-hooks versions with and without hookable conditions.
+        if (!class_exists('Sylius\\TwigHooks\\Hookable\\Checker\\HookableConditionChecker')) {
+            self::assertArrayNotHasKey('shipping', $addresses);
+
+            return;
+        }
+
+        self::assertSame(['condition'], array_keys($addresses['shipping'] ?? []));
+    }
+
+    public function testItLeavesTheShippingAddressAloneWithoutTheShopBundle(): void
+    {
+        // Without the shop bundle, nothing defines the Sylius hookable: a condition alone would not compile.
+        $addresses = $this->prependedOrderSummaryAddresses(withShopBundle: false);
+
+        self::assertArrayNotHasKey('shipping', $addresses);
+    }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    private function prependedOrderSummaryAddresses(bool $withShopBundle): array
+    {
+        $container = new ContainerBuilder();
+        if ($withShopBundle) {
+            $container->registerExtension(new class() extends Extension {
+                public function load(array $configs, ContainerBuilder $container): void
+                {
+                }
+
+                public function getAlias(): string
+                {
+                    return 'sylius_shop';
+                }
+            });
+        }
+
+        (new SetonoSyliusPickupPointExtension())->prepend($container);
+
+        /** @var array{hooks: array<string, array<string, array<string, mixed>>>} $config */
+        $config = $container->getExtensionConfig('sylius_twig_hooks')[0];
+
+        return $config['hooks']['sylius_shop.shared.order.show.summary.addresses'];
     }
 
     #[DataProvider('carrierProviders')]

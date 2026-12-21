@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Залишити цей
         currently: 'Зараз:'
         selected: Вибрано
+        collected_by: Отримувач
     form:
         shipment:
             pickup_point: Пункт видачі

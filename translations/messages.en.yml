@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Keep this
         currently: 'Currently:'
         selected: Selected
+        collected_by: Collected by
     form:
         shipment:
             pickup_point: Pickup point

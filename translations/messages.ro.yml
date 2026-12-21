@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Păstrează acesta
         currently: 'În prezent:'
         selected: Selectat
+        collected_by: Ridicat de
     form:
         shipment:
             pickup_point: Punct de ridicare

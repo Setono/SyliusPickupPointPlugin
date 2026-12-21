@@ -105,6 +105,12 @@ final class SetonoSyliusPickupPointExtension extends Extension implements Prepen
                         'priority' => -100,
                     ],
                 ],
+                'sylius_shop.shared.order.show.summary.addresses' => [
+                    'pickup_point' => [
+                        'template' => '@SetonoSyliusPickupPointPlugin/shop/order/show/summary/addresses/pickupPoint.html.twig',
+                        'priority' => -10,
+                    ],
+                ] + self::hideTheShippingAddressOfAPickupPointOrder($container),
                 'sylius_shop.checkout#stylesheets' => [
                     'setono_sylius_pickup_point.stylesheets' => [
                         'template' => '@SetonoSyliusPickupPointPlugin/_stylesheets.html.twig',
@@ -123,5 +129,27 @@ final class SetonoSyliusPickupPointExtension extends Extension implements Prepen
                 ],
             ],
         ]);
+    }
+
+    /**
+     * When the order's only shipment goes to a pickup point, the shipping address is the customer's own, not where
+     * the parcel goes: hide Sylius' "Shipping address" card of the shop order summary, the pickup point card shows
+     * the point instead. This only adds a condition to the Sylius hookable, merged with its definition: it needs the
+     * Sylius shop bundle, which defines it, and a sylius/twig-hooks version with hookable conditions. Without them,
+     * both cards are shown.
+     *
+     * @return array<string, array{condition: string}>
+     */
+    private static function hideTheShippingAddressOfAPickupPointOrder(ContainerBuilder $container): array
+    {
+        if (!$container->hasExtension('sylius_shop') || !class_exists('Sylius\\TwigHooks\\Hookable\\Checker\\HookableConditionChecker')) {
+            return [];
+        }
+
+        return [
+            'shipping' => [
+                'condition' => '@=not (order.getShipments().count() === 1 and null !== order.getShipments().first().getPickupPoint())',
+            ],
+        ];
     }
 }

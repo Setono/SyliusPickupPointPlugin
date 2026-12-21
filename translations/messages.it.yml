@@ -8,6 +8,7 @@ setono_sylius_pickup_point:
         keep_this: Mantieni questo
         currently: 'Attuale:'
         selected: Selezionato
+        collected_by: Ritiro da parte di
     form:
         shipment:
             pickup_point: Punto di ritiro
